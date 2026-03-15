@@ -1,0 +1,871 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultmessages='false' b:layouts='false'
+  xmlns='http://www.w3.org/1999/xhtml'
+  xmlns:b='http://www.google.com/2005/gml/b'
+  xmlns:data='http://www.google.com/2005/gml/data'
+  xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:skin><![CDATA[
+    .post-body img { width:100%; height:auto; border-radius:14px; }
+    .post-body { line-height:1.8; font-size:16px; color:#444; }
+  ]]></b:skin>
+
+  <script src='https://cdn.tailwindcss.com'/>
+  <link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&amp;display=swap' rel='stylesheet'/>
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'/>
+
+  <style>
+    :root {
+      --brand-purple:#7C3AED; --brand-magenta:#DB2777; --brand-orange:#EA580C;
+      --grad-main: linear-gradient(135deg,#7C3AED 0%,#DB2777 55%,#EA580C 100%);
+      --grad-btn:  linear-gradient(135deg,#9333EA,#DB2777);
+    }
+    *,*::before,*::after{box-sizing:border-box;}
+    body{font-family:'Hind Siliguri',sans-serif;background:#f5f0ff;scroll-behavior:smooth;margin:0;}
+
+    /* ── TICKER ── */
+    .ticker-wrap{background:var(--grad-main);color:#fff;padding:10px 0;overflow:hidden;position:relative;z-index:60;}
+    .ticker-label{background:rgba(0,0,0,.25);padding:4px 16px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;flex-shrink:0;border-radius:0 20px 20px 0;margin-right:16px;}
+    .ticker-track{display:flex;align-items:center;white-space:nowrap;overflow:hidden;}
+    .ticker-inner{display:inline-flex;animation:ticker-scroll 24s linear infinite;}
+    .ticker-inner:hover{animation-play-state:paused;}
+    .ticker-item{font-size:13px;font-weight:600;padding:0 40px;display:inline-flex;align-items:center;gap:8px;}
+    .ticker-dot{width:6px;height:6px;border-radius:50%;background:#fbbf24;flex-shrink:0;}
+    @keyframes ticker-scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+    /* ── NAV ── */
+    .nav-wrap{background:#fff;box-shadow:0 2px 12px rgba(124,58,237,.1);border-bottom:3px solid transparent;border-image:var(--grad-main) 1;position:sticky;top:0;z-index:50;}
+    .nav-brand{font-size:1.4rem;font-weight:900;letter-spacing:-1px;text-decoration:none;}
+    .nav-brand .t{background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .nav-brand .b{color:#1e293b;}
+    .nav-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:none;cursor:pointer;transition:all .2s;white-space:nowrap;}
+    .nav-ghost{background:transparent;color:#4b5563;border:1.5px solid #e5e7eb;}
+    .nav-ghost:hover{background:#faf5ff;color:var(--brand-purple);border-color:var(--brand-purple);}
+    .nav-solid{background:var(--grad-btn);color:#fff;box-shadow:0 4px 14px rgba(219,39,119,.3);}
+    .nav-solid:hover{box-shadow:0 6px 20px rgba(219,39,119,.45);transform:translateY(-1px);}
+    .nav-wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.3);}
+    .nav-wa:hover{box-shadow:0 6px 20px rgba(37,211,102,.45);transform:translateY(-1px);}
+
+    /* ── HERO ── */
+    .hero-section{background:var(--grad-main);color:#fff;padding:56px 16px;text-align:center;position:relative;overflow:hidden;}
+    .hero-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+
+    /* ── SERVICE CARDS ── */
+    .svc-card{border-radius:20px;padding:22px 14px;text-align:center;cursor:pointer;border:1.5px solid rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;}
+    .svc-card:hover{transform:translateY(-7px);box-shadow:0 20px 40px rgba(124,58,237,.18);}
+    .svc-card:active{transform:scale(.97);}
+    .svc-featured{background:var(--grad-main)!important;color:#fff!important;box-shadow:0 10px 30px rgba(124,58,237,.35);}
+    .svc-featured:hover{box-shadow:0 18px 40px rgba(124,58,237,.45);}
+
+    /* ── FORM ── */
+    .form-section{background:#fff;border-radius:24px;padding:28px;box-shadow:0 2px 16px rgba(124,58,237,.08);border:1px solid #ede9fe;margin-bottom:20px;}
+    .form-title-row{display:flex;align-items:center;margin-bottom:22px;padding-bottom:14px;border-bottom:2px dashed #ede9fe;}
+    .step-badge{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;margin-right:12px;flex-shrink:0;}
+    .fgroup{display:flex;flex-direction:column;gap:5px;}
+    .flabel{font-size:12px;font-weight:700;color:#6d28d9;text-transform:uppercase;letter-spacing:.04em;}
+    .flabel .req{color:#db2777;margin-left:2px;}
+    .finput{width:100%;padding:11px 14px;border-radius:12px;border:2px solid #ede9fe;background:#faf5ff;font-size:14px;font-family:'Hind Siliguri',sans-serif;color:#1e293b;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;}
+    .finput:focus{border-color:var(--brand-purple);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(124,58,237,.1);}
+    .finput::placeholder{color:#a78bfa;}
+    .finput.error{border-color:#db2777;background:#fdf2f8;box-shadow:0 0 0 3px rgba(219,39,119,.1);}
+
+    /* ── SUBMIT BTN ── */
+    .submit-btn{width:100%;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;padding:17px 24px;border-radius:16px;font-weight:900;font-size:17px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 25px rgba(37,211,102,.35);font-family:'Hind Siliguri',sans-serif;}
+    .submit-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,211,102,.4);}
+    .submit-btn:active{transform:scale(.98);}
+
+    /* ── MODALS ── */
+    .modal-overlay{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s;}
+    .modal-overlay.open{opacity:1;pointer-events:all;}
+    .modal-bg{position:absolute;inset:0;background:rgba(30,0,60,.55);backdrop-filter:blur(4px);}
+    .modal-box{position:relative;z-index:1;background:#fff;border-radius:28px;width:100%;max-width:500px;padding:32px 28px;box-shadow:0 30px 70px rgba(124,58,237,.25);transform:translateY(20px) scale(.97);transition:transform .3s;max-height:90vh;overflow-y:auto;}
+    .modal-overlay.open .modal-box{transform:translateY(0) scale(1);}
+    .modal-strip{height:6px;background:var(--grad-main);margin:-32px -28px 24px;border-radius:28px 28px 0 0;}
+    .modal-close-btn{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;background:#f3f0ff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:#7c3aed;transition:background .2s;}
+    .modal-close-btn:hover{background:#ede9fe;}
+    .modal-badge{display:inline-flex;align-items:center;gap:6px;background:var(--grad-main);color:#fff;padding:5px 16px;border-radius:50px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;}
+    .modal-section-head{font-size:13px;font-weight:800;color:#7c3aed;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 12px;padding:8px 12px;background:#faf5ff;border-radius:10px;border-left:4px solid var(--brand-purple);}
+
+    /* ── FLOATING WA ── */
+    .floating-wa{position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 8px 25px rgba(37,211,102,.5);z-index:9999;animation:wa-pulse 2s infinite;text-decoration:none;}
+    @keyframes wa-pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6);}70%{box-shadow:0 0 0 18px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+
+    /* ── BLOG CARDS ── */
+    .blog-card{background:#fff;border-radius:24px;border:1px solid #f1f5f9;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s;}
+    .blog-card:hover{box-shadow:0 12px 30px rgba(124,58,237,.12);transform:translateY(-4px);}
+    .blog-card-img{height:200px;background:#f3f0ff;overflow:hidden;}
+    .blog-card-img img{width:100%;height:100%;object-fit:cover;}
+
+    /* ── SIDEBAR ── */
+    .sidebar-card{background:#fff;border-radius:24px;padding:22px;box-shadow:0 2px 12px rgba(124,58,237,.08);border:1px solid #ede9fe;}
+
+    /* ── PROGRESS ── */
+    #form-progress{height:5px;background:var(--grad-main);border-radius:10px;transition:width .4s ease;width:0%;}
+
+    /* ── TOAST ── */
+    #toast{position:fixed;top:80px;right:20px;background:var(--grad-main);color:#fff;padding:14px 20px;border-radius:14px;font-size:14px;font-weight:600;z-index:99999;transform:translateX(200%);transition:transform .3s ease;box-shadow:0 8px 20px rgba(124,58,237,.35);}
+    #toast.show{transform:translateX(0);}
+
+    /* ── QUICK SERVICE BTNS ── */
+    .quick-btn{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1.5px solid #ede9fe;background:#faf5ff;font-size:15px;font-weight:700;cursor:pointer;text-align:left;transition:all .2s;font-family:'Hind Siliguri',sans-serif;}
+    .quick-btn:hover{transform:translateX(4px);box-shadow:0 4px 14px rgba(124,58,237,.15);}
+
+    @media(max-width:640px){.form-section{padding:16px 12px;}.modal-box{padding:22px 16px;}}
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ TICKER ═══════════════════════════════════════ -->
+<div class='ticker-wrap'>
+  <div class='ticker-track'>
+    <div class='ticker-label'>🔔 নোটিশ</div>
+    <div style='overflow:hidden;flex:1;'>
+      <div class='ticker-inner'>
+        <span class='ticker-item'><span class='ticker-dot'/> ⚠️ সমস্ত সার্ভিসের বর্তমান দাম আপ-ডাউন করছে — প্রাইস জেনে অর্ডার করবেন!</span>
+        <span class='ticker-item'><span class='ticker-dot'/> 📞 অর্ডারের আগে WhatsApp করুন: +880 1849-556170</span>
+        <span class='ticker-item'><span class='ticker-dot'/> ✅ ৫০০০+ সফল সার্ভিস সম্পন্ন — বিশ্বস্ত সেবা নিন</span>
+        <span class='ticker-item'><span class='ticker-dot'/> 🕐 সার্ভিস সময়: সকাল ৮টা — রাত ১০টা</span>
+        <span class='ticker-item'><span class='ticker-dot'/> ⚠️ সমস্ত সার্ভিসের বর্তমান দাম আপ-ডাউন করছে — প্রাইস জেনে অর্ডার করবেন!</span>
+        <span class='ticker-item'><span class='ticker-dot'/> 📞 অর্ডারের আগে WhatsApp করুন: +880 1849-556170</span>
+        <span class='ticker-item'><span class='ticker-dot'/> ✅ ৫০০০+ সফল সার্ভিস সম্পন্ন — বিশ্বস্ত সেবা নিন</span>
+        <span class='ticker-item'><span class='ticker-dot'/> 🕐 সার্ভিস সময়: সকাল ৮টা — রাত ১০টা</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ NAVBAR ═══════════════════════════════════════ -->
+<nav class='nav-wrap'>
+  <div style='max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;'>
+    <a class='nav-brand' href='/'><span class='t'>TravelPulse</span><span class='b'> BD</span></a>
+    <div class='hidden lg:flex items-center gap-2'>
+      <a class='nav-btn nav-ghost' href='/'><i class='fas fa-house' style='font-size:11px;'/> হোম</a>
+      <a class='nav-btn nav-ghost' href='#services'><i class='fas fa-th-large' style='font-size:11px;'/> সেবাসমূহ</a>
+      <a class='nav-btn nav-ghost' href='#apply'><i class='fas fa-file-lines' style='font-size:11px;'/> আবেদন</a>
+      <a class='nav-btn nav-solid' href='tel:+8801849556170'><i class='fas fa-phone' style='font-size:11px;'/> কল করুন</a>
+      <a class='nav-btn nav-wa' href='https://wa.me/8801849556170' target='_blank'><i class='fab fa-whatsapp' style='font-size:13px;'/> WhatsApp</a>
+    </div>
+    <div style='display:flex;align-items:center;gap:10px;'>
+      <a style='color:#1877F2;font-size:19px;' href='https://facebook.com/TravelPulseBD' target='_blank'><i class='fab fa-facebook-f'/></a>
+      <a style='color:#FF0000;font-size:19px;' href='https://www.youtube.com/@TravelPulseBangladesh' target='_blank'><i class='fab fa-youtube'/></a>
+      <a style='color:#E1306C;font-size:19px;' href='https://www.instagram.com/travelpulse_bd' target='_blank'><i class='fab fa-instagram'/></a>
+      <button class='lg:hidden' onclick='toggleMenu()' style='background:#faf5ff;border:1.5px solid #ede9fe;border-radius:10px;padding:8px 11px;cursor:pointer;color:#7c3aed;font-size:16px;'><i class='fas fa-bars'/></button>
+    </div>
+  </div>
+  <div id='mobileMenu' class='hidden' style='border-top:1px solid #ede9fe;background:#faf5ff;padding:12px 16px 16px;'>
+    <div style='display:flex;flex-direction:column;gap:8px;'>
+      <a class='nav-btn nav-ghost' href='/' style='justify-content:flex-start;border-radius:12px;'><i class='fas fa-house'/> হোম</a>
+      <a class='nav-btn nav-ghost' href='#services' style='justify-content:flex-start;border-radius:12px;'><i class='fas fa-th-large'/> সেবাসমূহ</a>
+      <a class='nav-btn nav-ghost' href='#apply' style='justify-content:flex-start;border-radius:12px;'><i class='fas fa-file-lines'/> আবেদন করুন</a>
+      <a class='nav-btn nav-solid' href='tel:+8801849556170' style='justify-content:center;border-radius:12px;'><i class='fas fa-phone'/> +880 1849 556170</a>
+      <a class='nav-btn nav-wa' href='https://wa.me/8801849556170' target='_blank' style='justify-content:center;border-radius:12px;'><i class='fab fa-whatsapp'/> WhatsApp করুন</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+<b:if cond='data:view.isMultipleItems'>
+<section class='hero-section'>
+  <div style='position:relative;z-index:1;max-width:780px;margin:0 auto;'>
+    <div style='display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:5px 18px;border-radius:50px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;'>🇧🇩 বাংলাদেশের বিশ্বস্ত অনলাইন সেবা</div>
+    <h1 style='font-size:clamp(28px,5.5vw,54px);font-weight:900;line-height:1.1;margin:0 0 18px;'>ঘরে বসেই পান<br/><span style='color:#fbbf24;'>সরকারি সব সেবা</span></h1>
+    <p style='font-size:16px;opacity:.88;margin:0 0 30px;'>পাসপোর্ট · NID · ভিসা · জন্ম নিবন্ধন · TIN · ড্রাইভিং লাইসেন্স</p>
+    <div style='display:flex;gap:12px;justify-content:center;flex-wrap:wrap;'>
+      <a href='https://wa.me/8801849556170' target='_blank' style='background:#fff;color:#7c3aed;padding:14px 28px;border-radius:50px;font-weight:800;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.15);'>
+        <i class='fab fa-whatsapp' style='color:#25d366;font-size:18px;'/> এখনই WhatsApp করুন
+      </a>
+      <a href='#services' style='background:rgba(255,255,255,.18);color:#fff;padding:14px 28px;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid rgba(255,255,255,.35);'>সেবা দেখুন ↓</a>
+    </div>
+    <div style='display:flex;justify-content:center;margin-top:40px;flex-wrap:wrap;gap:0;'>
+      <div style='text-align:center;padding:0 24px;border-right:1px solid rgba(255,255,255,.25);'><div style='font-size:28px;font-weight:900;color:#fbbf24;'>৫০০০+</div><div style='font-size:12px;opacity:.78;'>সফল সার্ভিস</div></div>
+      <div style='text-align:center;padding:0 24px;border-right:1px solid rgba(255,255,255,.25);'><div style='font-size:28px;font-weight:900;color:#fbbf24;'>৯৮%</div><div style='font-size:12px;opacity:.78;'>সন্তুষ্ট কাস্টমার</div></div>
+      <div style='text-align:center;padding:0 24px;'><div style='font-size:28px;font-weight:900;color:#fbbf24;'>২৪/৭</div><div style='font-size:12px;opacity:.78;'>সাপোর্ট</div></div>
+    </div>
+  </div>
+</section>
+</b:if>
+
+
+<!-- ═══════════════════════════════════════ MAIN CONTENT ═══════════════════════════════════════ -->
+<div style='max-width:1280px;margin:0 auto;padding:40px 16px;'>
+  <div class='flex flex-col lg:flex-row gap-10'>
+
+    <!-- ── BLOG POSTS ── -->
+    <div class='w-full lg:w-2/3'>
+      <b:section id='main' showaddelement='yes'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='1'>
+          <b:widget-settings>
+            <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+            <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+            <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+            <b:widget-setting name='showAuthor'>true</b:widget-setting>
+            <b:widget-setting name='showLabels'>true</b:widget-setting>
+            <b:widget-setting name='showLocation'>false</b:widget-setting>
+            <b:widget-setting name='postLabelsLabel'>Tags:</b:widget-setting>
+            <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+            <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+            <b:widget-setting name='showReactions'>false</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <b:if cond='data:view.isMultipleItems'>
+              <h2 style='font-size:17px;font-weight:900;margin-bottom:22px;border-left:5px solid;border-image:var(--grad-main) 1;padding-left:14px;text-transform:uppercase;color:#1e293b;'>📰 Latest News &amp; Updates</h2>
+              <div class='grid grid-cols-1 md:grid-cols-2 gap-6'>
+                <b:loop values='data:posts' var='post'>
+                  <div class='blog-card'>
+                    <div class='blog-card-img'>
+                      <b:if cond='data:post.firstImageUrl'><img expr:src='data:post.firstImageUrl' alt=''/><b:else/><div style='width:100%;height:100%;background:linear-gradient(135deg,#f3f0ff,#fce7f3);display:flex;align-items:center;justify-content:center;'><i class='fas fa-newspaper' style='font-size:40px;color:#c4b5fd;'/></div></b:if>
+                    </div>
+                    <div style='padding:20px;flex:1;display:flex;flex-direction:column;'>
+                      <h3 style='font-size:16px;font-weight:700;line-height:1.4;margin:0 0 8px;'><a style='color:#1e293b;text-decoration:none;' expr:href='data:post.url'><data:post.title/></a></h3>
+                      <p style='color:#64748b;font-size:13px;line-height:1.6;margin:0 0 16px;flex:1;'><data:post.snippet/></p>
+                      <a style='background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;font-size:12px;text-transform:uppercase;text-decoration:none;' expr:href='data:post.url'>Read More →</a>
+                    </div>
+                  </div>
+                </b:loop>
+              </div>
+            <b:else/>
+              <b:loop values='data:posts' var='post'>
+                <article style='background:#fff;padding:32px;border-radius:28px;box-shadow:0 2px 16px rgba(124,58,237,.06);border:1px solid #ede9fe;'>
+                  <h1 style='font-size:clamp(22px,4vw,36px);font-weight:900;margin-bottom:24px;line-height:1.25;color:#0f172a;'><data:post.title/></h1>
+                  <div class='post-body'><data:post.body/></div>
+                </article>
+              </b:loop>
+            </b:if>
+          </b:includable>
+          <b:includable id='backlinkDeleteIcon' var='backlink'/>
+          <b:includable id='backlinks' var='post'/>
+          <b:includable id='comment-form' var='post'><div class='comment-form'><a name='comment-form'/><b:if cond='data:mobile'><h4 id='comment-post-message'><a expr:id='data:widget.instanceId + "_comment-editor-toggle-link"' href='javascript:void(0)'><data:postCommentMsg/></a></h4><p><data:blogCommentMessage/></p><data:blogTeamBlogMessage/><a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/><iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display:none' width='100%'/><b:else/><h4 id='comment-post-message'><data:postCommentMsg/></h4><p><data:blogCommentMessage/></p><data:blogTeamBlogMessage/><a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/><iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/></b:if><data:post.cmtfpIframe/><script type='text/javascript'>BLOG_CMT_createIframe('<data:post.appRpcRelayPath/>');</script></div></b:includable>
+          <b:includable id='commentDeleteIcon' var='comment'><span expr:class='"item-control " + data:comment.adminClass'><b:if cond='data:showCmtPopup'><div class='goog-toggle-button'><div class='goog-inline-block comment-action-icon'/></div><b:else/><a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'><img src='https://resources.blogblog.com/img/icon_delete13.gif'/></a></b:if></span></b:includable>
+          <b:includable id='comment_count_picker' var='post'><a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:post.commentLabelFull/>:</a></b:includable>
+          <b:includable id='comment_picker' var='post'><b:if cond='data:post.showThreadedComments'><b:include data='post' name='threaded_comments'/><b:else/><b:include data='post' name='comments'/></b:if></b:includable>
+          <b:includable id='comments' var='post'><div class='comments' id='comments'><a name='comments'/><b:if cond='data:post.allowComments'><h4><data:post.commentLabelFull/>:</h4><div expr:id='data:widget.instanceId + "_comments-block-wrapper"'><dl expr:class='data:post.avatarIndentClass' id='comments-block'><b:loop values='data:post.comments' var='comment'><dt expr:class='"comment-author " + data:comment.authorClass' expr:id='data:comment.anchorName'><a expr:name='data:comment.anchorName'/><b:if cond='data:blog.enabledCommentProfileImages'><data:comment.authorAvatarImage/></b:if><b:if cond='data:comment.authorUrl'><a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a><b:else/><data:comment.author/></b:if><data:commentPostedByMsg/></dt><dd class='comment-body' expr:id='data:widget.instanceId + data:comment.cmtBodyIdPostfix'><b:if cond='data:comment.isDeleted'><span class='deleted-comment'><data:comment.body/></span><b:else/><p><data:comment.body/></p></b:if></dd><dd class='comment-footer'><span class='comment-timestamp'><a expr:href='data:comment.url' title='comment permalink'><data:comment.timestamp/></a><b:include data='comment' name='commentDeleteIcon'/></span></dd></b:loop></dl></div><p class='comment-footer'><b:if cond='data:post.embedCommentForm'><b:if cond='data:post.allowNewComments'><b:include data='post' name='comment-form'/><b:else/><data:post.noNewCommentsText/></b:if><b:elseif cond='data:post.allowComments'/><a expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:postCommentMsg/></a></b:if></p></b:if></div></b:includable>
+          <b:includable id='feedLinks'><b:if cond='data:blog.pageType != "item"'><b:if cond='data:feedLinks'><div class='blog-feeds'><b:include data='feedLinks' name='feedLinksBody'/></div></b:if><b:else/><div class='post-feeds'><b:loop values='data:posts' var='post'><b:include cond='data:post.allowComments and data:post.feedLinks' data='post.feedLinks' name='feedLinksBody'/></b:loop></div></b:if></b:includable>
+          <b:includable id='feedLinksBody' var='links'><div class='feed-links'><data:feedLinksMsg/><b:loop values='data:links' var='f'><a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a></b:loop></div></b:includable>
+          <b:includable id='iframe_comments' var='post'/>
+          <b:includable id='mobile-index-post' var='post'><div class='mobile-date-outer date-outer'><b:if cond='data:post.dateHeader'><div class='date-header'><span><data:post.dateHeader/></span></div></b:if><div class='mobile-post-outer'><a expr:href='data:post.url'><h3 class='mobile-index-title entry-title' itemprop='name'><data:post.title/></h3><div class='mobile-index-arrow'>&amp;rsaquo;</div><div class='mobile-index-contents'><b:if cond='data:post.thumbnailUrl'><div class='mobile-index-thumbnail'><div class='Image'><img expr:src='data:post.thumbnailUrl'/></div></div></b:if><div class='post-body'><b:if cond='data:post.snippet'><data:post.snippet/></b:if></div></div><div style='clear:both;'/></a><div class='mobile-index-comment'><b:include cond='data:blog.pageType != "static_page" and data:post.allowComments and data:post.numComments != 0' data='post' name='comment_count_picker'/></div></div></div></b:includable>
+          <b:includable id='mobile-main' var='top'><div class='blog-posts hfeed'><b:include data='top' name='status-message'/><b:if cond='data:blog.pageType == "index"'><b:loop values='data:posts' var='post'><b:include data='post' name='mobile-index-post'/></b:loop><b:else/><b:loop values='data:posts' var='post'><b:include data='post' name='mobile-post'/></b:loop></b:if></div><b:include name='mobile-nextprev'/></b:includable>
+          <b:includable id='mobile-nextprev'><div class='blog-pager' id='blog-pager'><b:if cond='data:newerPageUrl'><div class='mobile-link-button' id='blog-pager-newer-link'><a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + "_blog-pager-newer-link"' expr:title='data:newerPageTitle'>&amp;lsaquo;</a></div></b:if><b:if cond='data:olderPageUrl'><div class='mobile-link-button' id='blog-pager-older-link'><a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + "_blog-pager-older-link"' expr:title='data:olderPageTitle'>&amp;rsaquo;</a></div></b:if><div class='mobile-link-button' id='blog-pager-home-link'><a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a></div><div class='mobile-desktop-link'><a class='home-link' expr:href='data:desktopLinkUrl'><data:desktopLinkMsg/></a></div></div><div class='clear'/></b:includable>
+          <b:includable id='mobile-post' var='post'><div class='date-outer'><b:if cond='data:post.dateHeader'><h2 class='date-header'><span><data:post.dateHeader/></span></h2></b:if><div class='date-posts'><div class='post-outer'><div class='post hentry uncustomized-post-template' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'><b:if cond='data:post.thumbnailUrl'><meta expr:content='data:post.thumbnailUrl' itemprop='image_url'/></b:if><meta expr:content='data:blog.blogId' itemprop='blogId'/><meta expr:content='data:post.id' itemprop='postId'/><a expr:name='data:post.id'/><b:if cond='data:post.title'><h3 class='post-title entry-title' itemprop='name'><b:if cond='data:post.link'><a expr:href='data:post.link'><data:post.title/></a><b:elseif cond='data:post.url and data:blog.url != data:post.url'/><a expr:href='data:post.url'><data:post.title/></a><b:else/><data:post.title/></b:if></h3></b:if><div class='post-header'><div class='post-header-line-1'/></div><div class='post-body entry-content' expr:id='"post-body-" + data:post.id' itemprop='articleBody'><data:post.body/><div style='clear:both;'/></div><div class='post-footer'></div></div></div></div></div></b:includable>
+          <b:includable id='nextprev'><div class='blog-pager' id='blog-pager'><b:if cond='data:newerPageUrl'><span id='blog-pager-newer-link'><a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + "_blog-pager-newer-link"' expr:title='data:newerPageTitle'><data:newerPageTitle/></a></span></b:if><b:if cond='data:olderPageUrl'><span id='blog-pager-older-link'><a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + "_blog-pager-older-link"' expr:title='data:olderPageTitle'><data:olderPageTitle/></a></span></b:if><a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a></div><div class='clear'/></b:includable>
+          <b:includable id='post' var='post'><div class='post hentry uncustomized-post-template' itemprop='blogPost' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'><b:if cond='data:post.firstImageUrl'><meta expr:content='data:post.firstImageUrl' itemprop='image_url'/></b:if><meta expr:content='data:blog.blogId' itemprop='blogId'/><meta expr:content='data:post.id' itemprop='postId'/><a expr:name='data:post.id'/><b:if cond='data:post.title'><h3 class='post-title entry-title' itemprop='name'><b:if cond='data:post.link or (data:post.url and data:blog.url != data:post.url)'><a expr:href='data:post.link ? data:post.link : data:post.url'><data:post.title/></a><b:else/><data:post.title/></b:if></h3></b:if><div class='post-header'><div class='post-header-line-1'/></div><div class='post-body entry-content' expr:id='"post-body-" + data:post.id' expr:itemprop='(data:blog.metaDescription ? "" : "description ") + "articleBody"'><data:post.body/><div style='clear:both;'/></div><b:if cond='data:post.hasJumpLink'><div class='jump-link'><a expr:href='data:post.url + "#more"' expr:title='data:post.title'><data:post.jumpText/></a></div></b:if><div class='post-footer'><div class='post-footer-line post-footer-line-1'><span class='post-author vcard'><b:if cond='data:top.showAuthor'><data:top.authorLabel/><b:if cond='data:post.authorProfileUrl'><span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'><meta expr:content='data:post.authorProfileUrl' itemprop='url'/><a class='g-profile' expr:href='data:post.authorProfileUrl' rel='author'><span itemprop='name'><data:post.author/></span></a></span><b:else/><span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'><span itemprop='name'><data:post.author/></span></span></b:if></b:if></span><span class='post-timestamp'><b:if cond='data:top.showTimestamp'><data:top.timestampLabel/><b:if cond='data:post.url'><meta expr:content='data:post.url.canonical' itemprop='url'/><a class='timestamp-link' expr:href='data:post.url' rel='bookmark'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a></b:if></b:if></span><span class='post-comment-link'><b:include cond='data:blog.pageType not in {"item","static_page"} and data:post.allowComments' data='post' name='comment_count_picker'/></span><span class='post-icons'><b:include data='post' name='postQuickEdit'/></span></div><div class='post-footer-line post-footer-line-2'><span class='post-labels'><b:if cond='data:top.showPostLabels and data:post.labels'><data:postLabelsLabel/><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a><b:if cond='not data:label.isLast'>, </b:if></b:loop></b:if></span></div></div></div></b:includable>
+          <b:includable id='postQuickEdit' var='post'><b:if cond='data:post.editUrl'><span expr:class='"item-control " + data:post.adminClass'><a expr:href='data:post.editUrl' expr:title='data:top.editPostMsg'><img alt='' class='icon-action' height='18' src='https://resources.blogblog.com/img/icon18_edit_allbkg.gif' width='18'/></a></span></b:if></b:includable>
+          <b:includable id='shareButtons' var='post'><b:if cond='data:top.showFacebookButton'><a class='goog-inline-block share-button sb-facebook' expr:href='data:post.sharePostUrl + "&amp;target=facebook"' expr:onclick='"window.open(this.href,\"_blank\",\"height=430,width=640\");return false;"' expr:title='data:top.shareToFacebookMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToFacebookMsg/></span></a></b:if></b:includable>
+          <b:includable id='status-message'><b:if cond='data:navMessage'><div class='status-msg-wrap'><div class='status-msg-body'><data:navMessage/></div></div><div style='clear:both;'/></b:if></b:includable>
+          <b:includable id='threaded-comment-form' var='post'><div class='comment-form'><a name='comment-form'/><b:if cond='data:mobile'><p><data:blogCommentMessage/></p><data:blogTeamBlogMessage/><a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/><iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display:none' width='100%'/><b:else/><p><data:blogCommentMessage/></p><data:blogTeamBlogMessage/><a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/><iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/></b:if><data:post.cmtfpIframe/><script type='text/javascript'>BLOG_CMT_createIframe('<data:post.appRpcRelayPath/>');</script></div></b:includable>
+          <b:includable id='threaded_comment_js' var='post'><script async='async' expr:src='data:post.commentSrc' type='text/javascript'/></b:includable>
+          <b:includable id='threaded_comments' var='post'><div class='comments' id='comments'><a name='comments'/><h4><data:post.commentLabelFull/>:</h4><div class='comments-content'><b:include cond='data:post.embedCommentForm' data='post' name='threaded_comment_js'/><div id='comment-holder'><data:post.commentHtml/></div></div><p class='comment-footer'><b:if cond='data:post.allowNewComments'><b:include data='post' name='threaded-comment-form'/><b:else/><data:post.noNewCommentsText/></b:if></p></div></b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+
+    <!-- ── SIDEBAR ── -->
+    <aside class='w-full lg:w-1/3 space-y-6'>
+
+      <!-- Social -->
+      <div class='sidebar-card'>
+        <h3 style='font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px;color:#7c3aed;border-bottom:2px solid #ede9fe;padding-bottom:8px;'>📲 Follow Us</h3>
+        <div style='display:flex;flex-direction:column;gap:9px;'>
+          <a href='https://facebook.com/TravelPulseBD' target='_blank' style='display:flex;align-items:center;justify-content:space-between;background:#1877F2;color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:700;text-decoration:none;'><span><i class='fab fa-facebook-f' style='margin-right:9px;'/> Facebook</span><i class='fas fa-arrow-right' style='font-size:10px;opacity:.6;'/></a>
+          <a href='https://www.youtube.com/@TravelPulseBangladesh' target='_blank' style='display:flex;align-items:center;justify-content:space-between;background:#FF0000;color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:700;text-decoration:none;'><span><i class='fab fa-youtube' style='margin-right:9px;'/> YouTube</span><i class='fas fa-arrow-right' style='font-size:10px;opacity:.6;'/></a>
+          <a href='https://x.com/travelpulse_bd' target='_blank' style='display:flex;align-items:center;justify-content:space-between;background:#000;color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:700;text-decoration:none;'><span><i class='fab fa-x-twitter' style='margin-right:9px;'/> Twitter (X)</span><i class='fas fa-arrow-right' style='font-size:10px;opacity:.6;'/></a>
+          <a href='https://www.instagram.com/travelpulse_bd' target='_blank' style='display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045);color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:700;text-decoration:none;'><span><i class='fab fa-instagram' style='margin-right:9px;'/> Instagram</span><i class='fas fa-arrow-right' style='font-size:10px;opacity:.6;'/></a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div style='background:var(--grad-main);border-radius:24px;padding:26px;color:#fff;text-align:center;'>
+        <div style='font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:8px;'>📞 সরাসরি কল করুন</div>
+        <a href='tel:+8801849556170' style='display:inline-block;background:#fff;color:#7c3aed;font-size:21px;font-weight:900;padding:11px 22px;border-radius:50px;text-decoration:none;margin:10px 0;box-shadow:0 6px 20px rgba(0,0,0,.15);'>+880 1849 556170</a>
+        <div style='font-size:12px;opacity:.78;margin-bottom:12px;'>সকাল ৮টা — রাত ১০টা</div>
+        <a href='https://wa.me/8801849556170' target='_blank' style='display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.2);color:#fff;padding:11px 20px;border-radius:14px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.3);'><i class='fab fa-whatsapp' style='font-size:18px;'/> WhatsApp করুন</a>
+      </div>
+
+      <!-- ★ QUICK SERVICES (updated) ★ -->
+      <div class='sidebar-card'>
+        <h3 style='font-size:17px;font-weight:900;margin:0 0 16px;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.3px;'>⚡ দ্রুত সেবা নিন</h3>
+        <div style='display:flex;flex-direction:column;gap:10px;'>
+
+          <button onclick='openQuickModal("আইডি কার্ড সার্ভার কপি")' class='quick-btn' style='color:#9a3412;border-color:#fed7aa;background:#fff7ed;'>
+            <i class='fas fa-database' style='color:#f97316;width:20px;font-size:16px;'/>
+            <span>আইডি কার্ড সার্ভার কপি</span>
+            <i class='fas fa-chevron-right' style='margin-left:auto;font-size:10px;opacity:.5;'/>
+          </button>
+
+          <button onclick='openQuickModal("NID PDF")' class='quick-btn' style='color:#5b21b6;border-color:#ddd6fe;background:#faf5ff;'>
+            <i class='fas fa-id-card' style='color:#7c3aed;width:20px;font-size:16px;'/>
+            <span>NID PDF ডাউনলোড</span>
+            <i class='fas fa-chevron-right' style='margin-left:auto;font-size:10px;opacity:.5;'/>
+          </button>
+
+          <button onclick='openQuickModal("TIN সার্টিফিকেট")' class='quick-btn' style='color:#166534;border-color:#bbf7d0;background:#f0fdf4;'>
+            <i class='fas fa-calculator' style='color:#22c55e;width:20px;font-size:16px;'/>
+            <span>TIN সার্টিফিকেট</span>
+            <i class='fas fa-chevron-right' style='margin-left:auto;font-size:10px;opacity:.5;'/>
+          </button>
+
+          <a href='#apply' class='quick-btn' style='color:#831843;border-color:#fbcfe8;background:#fdf2f8;text-decoration:none;'>
+            <i class='fas fa-baby' style='color:#db2777;width:20px;font-size:16px;'/>
+            <span>জন্ম নিবন্ধন আবেদন</span>
+            <i class='fas fa-chevron-right' style='margin-left:auto;font-size:10px;opacity:.5;'/>
+          </a>
+
+          <button onclick='directWA("পাসপোর্ট আবেদন")' class='quick-btn' style='color:#064e3b;border-color:#a7f3d0;background:#ecfdf5;'>
+            <i class='fas fa-passport' style='color:#10b981;width:20px;font-size:16px;'/>
+            <span>পাসপোর্ট আবেদন</span>
+            <i class='fas fa-chevron-right' style='margin-left:auto;font-size:10px;opacity:.5;'/>
+          </button>
+
+          <button onclick='directWA("ভিসা সার্ভিস")' class='quick-btn' style='color:#713f12;border-color:#fde68a;background:#fffbeb;'>
+            <i class='fas fa-plane-departure' style='color:#eab308;width:20px;font-size:16px;'/>
+            <span>ভিসা সার্ভিস</span>
+            <i class='fas fa-chevron-right' style='margin-left:auto;font-size:10px;opacity:.5;'/>
+          </button>
+
+          <button onclick='openNidCorrModal()' class='quick-btn' style='color:#1e40af;border-color:#bfdbfe;background:#eff6ff;'>
+            <i class='fas fa-user-edit' style='color:#3b82f6;width:20px;font-size:16px;'/>
+            <span>আইডি কার্ড সংশোধন</span>
+            <i class='fas fa-chevron-right' style='margin-left:auto;font-size:10px;opacity:.5;'/>
+          </button>
+
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ SERVICES GRID ═══════════════════════════════════════ -->
+<b:if cond='data:view.isMultipleItems'>
+<section style='padding:60px 16px;background:#fff;border-top:1px solid #ede9fe;border-bottom:1px solid #ede9fe;' id='services'>
+  <div style='max-width:1280px;margin:0 auto;'>
+    <div style='text-align:center;margin-bottom:48px;'>
+      <div style='font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;'>🛠️ Our Services</div>
+      <h2 style='font-size:clamp(26px,5vw,44px);font-weight:900;color:#0f172a;margin:0 0 12px;'>আমাদের সেবাসমূহ</h2>
+      <p style='color:#64748b;font-size:15px;max-width:480px;margin:0 auto;'>যেকোনো সরকারি সেবা এখন ঘরে বসেই পান — দ্রুত, নির্ভরযোগ্য</p>
+    </div>
+    <div class='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5'>
+
+      <!-- ✅ MODAL CARDS -->
+      <div class='svc-card' style='background:#faf5ff;border-color:#ddd6fe;color:#5b21b6;' onclick='openQuickModal("NID PDF")'>
+        <i class='fas fa-id-card' style='font-size:32px;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;display:block;'/>
+        <h4 style='font-weight:700;font-size:14px;margin:0 0 4px;'>NID PDF</h4>
+        <div style='font-size:11px;color:#a78bfa;margin-bottom:8px;'>📋 ফর্ম পূরণ করুন</div>
+        <div style='font-weight:900;font-size:18px;'>৳ ২০০+</div>
+      </div>
+
+      <div class='svc-card' style='background:#fff7ed;border-color:#fed7aa;color:#9a3412;' onclick='openQuickModal("NID সার্ভার কপি")'>
+        <i class='fas fa-database' style='font-size:32px;color:#f97316;margin-bottom:12px;display:block;'/>
+        <h4 style='font-weight:700;font-size:14px;margin:0 0 4px;'>Server Copy</h4>
+        <div style='font-size:11px;color:#fdba74;margin-bottom:8px;'>📋 ফর্ম পূরণ করুন</div>
+        <div style='font-weight:900;font-size:18px;'>৳ ১২০+</div>
+      </div>
+
+      <div class='svc-card' style='background:#f0fdf4;border-color:#bbf7d0;color:#166534;' onclick='openQuickModal("TIN উত্তোলন")'>
+        <i class='fas fa-file-contract' style='font-size:32px;color:#22c55e;margin-bottom:12px;display:block;'/>
+        <h4 style='font-weight:700;font-size:14px;margin:0 0 4px;'>টিন উত্তোলন</h4>
+        <div style='font-size:11px;color:#86efac;margin-bottom:8px;'>📋 ফর্ম পূরণ করুন</div>
+        <div style='font-weight:900;font-size:18px;'>৳ ১৫০+</div>
+      </div>
+
+      <!-- ✅ আইডি কার্ড সংশোধন — NEW -->
+      <div class='svc-card' style='background:#eff6ff;border-color:#bfdbfe;color:#1e40af;' onclick='openNidCorrModal()'>
+        <i class='fas fa-user-edit' style='font-size:32px;color:#3b82f6;margin-bottom:12px;display:block;'/>
+        <h4 style='font-weight:700;font-size:14px;margin:0 0 4px;'>আইডি কার্ড সংশোধন</h4>
+        <div style='font-size:11px;color:#93c5fd;margin-bottom:8px;'>📋 ফর্ম পূরণ করুন</div>
+        <div style='font-weight:900;font-size:18px;'>৳ ৩০০+</div>
+      </div>
+
+      <!-- Direct WA -->
+      <div class='svc-card' style='background:#fef2f2;border-color:#fecaca;color:#991b1b;' onclick='directWA("অনলাইন জিডি আবেদন")'><i class='fas fa-shield-alt' style='font-size:32px;color:#ef4444;margin-bottom:12px;display:block;'/><h4 style='font-weight:700;font-size:14px;margin:0 0 8px;'>অনলাইন জিডি</h4><div style='font-weight:900;font-size:18px;'>৳ ১৫০+</div></div>
+      <div class='svc-card' style='background:#faf5ff;border-color:#ddd6fe;color:#3730a3;' onclick='directWA("ডকুমেন্টস এডিটিং")'><i class='fas fa-edit' style='font-size:32px;color:#8b5cf6;margin-bottom:12px;display:block;'/><h4 style='font-weight:700;font-size:14px;margin:0 0 8px;'>Docs Editing</h4><div style='font-weight:900;font-size:18px;'>৳ ২০০+</div></div>
+      <div class='svc-card' style='background:#f0fdfa;border-color:#99f6e4;color:#115e59;' onclick='directWA("জন্ম নিবন্ধন আবেদন")'><i class='fas fa-baby' style='font-size:32px;color:#14b8a6;margin-bottom:12px;display:block;'/><h4 style='font-weight:700;font-size:14px;margin:0 0 8px;'>জন্ম নিবন্ধন</h4><div style='font-weight:900;font-size:18px;'>৳ ২০০+</div></div>
+      <div class='svc-card' style='background:#fdf4ff;border-color:#f0abfc;color:#701a75;' onclick='directWA("নতুন ভোটার আবেদন")'><i class='fas fa-user-plus' style='font-size:32px;color:#d946ef;margin-bottom:12px;display:block;'/><h4 style='font-weight:700;font-size:14px;margin:0 0 8px;'>নতুন ভোটার</h4><div style='font-weight:900;font-size:18px;'>৳ ২০০+</div></div>
+      <div class='svc-card' style='background:#ecfdf5;border-color:#a7f3d0;color:#064e3b;' onclick='directWA("পাসপোর্ট আবেদন")'><i class='fas fa-passport' style='font-size:32px;color:#10b981;margin-bottom:12px;display:block;'/><h4 style='font-weight:700;font-size:14px;margin:0 0 8px;'>পাসপোর্ট আবেদন</h4><div style='font-weight:900;font-size:18px;'>৳ ৩০০+</div></div>
+      <div class='svc-card' style='background:#fefce8;border-color:#fde68a;color:#713f12;' onclick='directWA("পাসপোর্ট QUERY স্লিপ")'><i class='fas fa-search' style='font-size:32px;color:#eab308;margin-bottom:12px;display:block;'/><h4 style='font-weight:700;font-size:14px;margin:0 0 8px;'>Passport Query</h4><div style='font-weight:900;font-size:18px;'>৳ ১০০০+</div></div>
+      <div class='svc-card' style='background:#ecfeff;border-color:#a5f3fc;color:#164e63;' onclick='directWA("জিরো রিটার্ন")'><i class='fas fa-calculator' style='font-size:32px;color:#06b6d4;margin-bottom:12px;display:block;'/><h4 style='font-weight:700;font-size:14px;margin:0 0 8px;'>জিরো রিটার্ন</h4><div style='font-weight:900;font-size:18px;'>৳ ১০০০+</div></div>
+      <div class='svc-card svc-featured' onclick='directWA("ভিসা প্রসেসিং")'><i class='fas fa-plane-departure' style='font-size:32px;color:#fbbf24;margin-bottom:12px;display:block;'/><h4 style='font-weight:700;font-size:14px;margin:0 0 8px;color:#fff;'>ভিসা প্রসেসিং</h4><div style='font-weight:900;font-size:18px;color:#fbbf24;'>৳ ৫০০০+</div></div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════ BIRTH REG FORM ═══════════════════════════════════════ -->
+<section style='padding:64px 16px;background:#f5f0ff;' id='apply'>
+  <div style='max-width:860px;margin:0 auto;'>
+    <div style='text-align:center;margin-bottom:36px;'>
+      <div style='font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;'>📋 Online Application</div>
+      <h2 style='font-size:clamp(22px,4vw,38px);font-weight:900;color:#0f172a;margin:0 0 10px;'>জন্ম নিবন্ধন আবেদন ফর্ম</h2>
+      <p style='color:#64748b;font-size:14px;'>সকল তথ্য সঠিকভাবে পূরণ করুন — সাবমিট করলে WhatsApp-এ পাঠানো হবে</p>
+    </div>
+    <div style='background:#e8e0ff;border-radius:10px;height:6px;margin-bottom:28px;overflow:hidden;'><div id='form-progress'/></div>
+
+    <!-- Section 1 -->
+    <div class='form-section'>
+      <div class='form-title-row'><div class='step-badge' style='background:var(--grad-main);'>১</div><div><h3 style='font-size:16px;font-weight:800;color:#7c3aed;margin:0 0 2px;'>আবেদনকারীর তথ্য</h3><p style='font-size:12px;color:#94a3b8;margin:0;'>যার জন্ম নিবন্ধন করা হবে</p></div></div>
+      <div class='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
+        <div class='fgroup'><label class='flabel'>বাংলা নাম <span class='req'>*</span></label><input class='finput' id='wa_bn_name' placeholder='যেমন: মোহাম্মদ রাহিম' type='text' oninput='updateProgress()'/></div>
+        <div class='fgroup'><label class='flabel'>English Name <span class='req'>*</span></label><input class='finput' id='wa_en_name' placeholder='e.g. Mohammad Rahim' type='text' oninput='updateProgress()'/></div>
+        <div class='fgroup'><label class='flabel'>জন্ম তারিখ <span class='req'>*</span></label><input class='finput' id='wa_dob' type='date' oninput='updateProgress()'/></div>
+        <div class='fgroup'><label class='flabel'>লিঙ্গ</label><select class='finput' id='wa_gender'><option value='পুরুষ'>পুরুষ (Male)</option><option value='মহিলা'>মহিলা (Female)</option><option value='তৃতীয় লিঙ্গ'>তৃতীয় লিঙ্গ</option></select></div>
+        <div class='fgroup'><label class='flabel'>ভাই-বোনের ক্রম</label><input class='finput' id='wa_sibling' placeholder='যেমন: ২য়' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>জন্মস্থান জেলা</label><input class='finput' id='wa_b_dist' placeholder='যেমন: ঢাকা' type='text'/></div>
+      </div>
+    </div>
+    <!-- Section 2 -->
+    <div class='form-section'>
+      <div class='form-title-row'><div class='step-badge' style='background:linear-gradient(135deg,#059669,#047857);'>২</div><div><h3 style='font-size:16px;font-weight:800;color:#065f46;margin:0 0 2px;'>পিতার তথ্য</h3><p style='font-size:12px;color:#94a3b8;margin:0;'>Father's Information</p></div></div>
+      <div class='grid grid-cols-1 sm:grid-cols-2 gap-5'>
+        <div class='fgroup'><label class='flabel'>পিতার নাম (বাংলা) <span class='req'>*</span></label><input class='finput' id='wa_f_bn' placeholder='যেমন: মোহাম্মদ করিম' type='text' oninput='updateProgress()'/></div>
+        <div class='fgroup'><label class='flabel'>Father's Name (English)</label><input class='finput' id='wa_f_en' placeholder='e.g. Mohammad Karim' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>পিতার NID / নিবন্ধন নং</label><input class='finput' id='wa_f_reg' placeholder='NID বা নিবন্ধন নম্বর' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>পিতার জন্ম তারিখ</label><input class='finput' id='wa_f_dob' type='date'/></div>
+        <div class='fgroup'><label class='flabel'>পিতার জাতীয়তা</label><select class='finput' id='wa_f_nat'><option value='বাংলাদেশী'>বাংলাদেশী</option><option value='অন্যান্য'>অন্যান্য</option></select></div>
+        <div class='fgroup'><label class='flabel'>পিতার পেশা</label><input class='finput' id='wa_f_job' placeholder='যেমন: ব্যবসায়ী' type='text'/></div>
+      </div>
+    </div>
+    <!-- Section 3 -->
+    <div class='form-section'>
+      <div class='form-title-row'><div class='step-badge' style='background:linear-gradient(135deg,#db2777,#be185d);'>৩</div><div><h3 style='font-size:16px;font-weight:800;color:#9d174d;margin:0 0 2px;'>মাতার তথ্য</h3><p style='font-size:12px;color:#94a3b8;margin:0;'>Mother's Information</p></div></div>
+      <div class='grid grid-cols-1 sm:grid-cols-2 gap-5'>
+        <div class='fgroup'><label class='flabel'>মাতার নাম (বাংলা) <span class='req'>*</span></label><input class='finput' id='wa_m_bn' placeholder='যেমন: রহিমা বেগম' type='text' oninput='updateProgress()'/></div>
+        <div class='fgroup'><label class='flabel'>Mother's Name (English)</label><input class='finput' id='wa_m_en' placeholder='e.g. Rahima Begum' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>মাতার NID / নিবন্ধন নং</label><input class='finput' id='wa_m_reg' placeholder='NID বা নিবন্ধন নম্বর' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>মাতার জন্ম তারিখ</label><input class='finput' id='wa_m_dob' type='date'/></div>
+        <div class='fgroup'><label class='flabel'>মাতার জাতীয়তা</label><select class='finput' id='wa_m_nat'><option value='বাংলাদেশী'>বাংলাদেশী</option><option value='অন্যান্য'>অন্যান্য</option></select></div>
+        <div class='fgroup'><label class='flabel'>মাতার পেশা</label><input class='finput' id='wa_m_job' placeholder='যেমন: গৃহিণী' type='text'/></div>
+      </div>
+    </div>
+    <!-- Section 4 -->
+    <div class='form-section'>
+      <div class='form-title-row'><div class='step-badge' style='background:linear-gradient(135deg,#ea580c,#c2410c);'>৪</div><div><h3 style='font-size:16px;font-weight:800;color:#9a3412;margin:0 0 2px;'>স্থায়ী ঠিকানা</h3><p style='font-size:12px;color:#94a3b8;margin:0;'>Permanent Address</p></div></div>
+      <div class='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
+        <div class='fgroup'><label class='flabel'>বিভাগ</label><select class='finput' id='wa_div'><option value=''>নির্বাচন করুন</option><option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>খুলনা</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option></select></div>
+        <div class='fgroup'><label class='flabel'>জেলা <span class='req'>*</span></label><input class='finput' id='wa_dist_bn' placeholder='যেমন: নারায়ণগঞ্জ' type='text' oninput='updateProgress()'/></div>
+        <div class='fgroup'><label class='flabel'>উপজেলা</label><input class='finput' id='wa_upz_bn' placeholder='যেমন: সোনারগাঁও' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>ইউনিয়ন / পৌরসভা</label><input class='finput' id='wa_uni_bn' placeholder='ইউনিয়নের নাম' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>ওয়ার্ড নং</label><input class='finput' id='wa_ward' placeholder='যেমন: ০৩' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>ডাকঘর</label><input class='finput' id='wa_po_bn' placeholder='ডাকঘরের নাম' type='text'/></div>
+        <div class='fgroup'><label class='flabel'>পোস্ট কোড</label><input class='finput' id='wa_p_code' placeholder='যেমন: 1400' type='text'/></div>
+        <div class='fgroup sm:col-span-2'><label class='flabel'>গ্রাম / মহল্লা <span class='req'>*</span></label><input class='finput' id='wa_vil_bn' placeholder='গ্রাম বা এলাকার নাম' type='text' oninput='updateProgress()'/></div>
+      </div>
+    </div>
+    <!-- Section 5 -->
+    <div class='form-section'>
+      <div class='form-title-row'><div class='step-badge' style='background:var(--grad-main);'>৫</div><div><h3 style='font-size:16px;font-weight:800;color:#7c3aed;margin:0 0 2px;'>যোগাযোগের তথ্য</h3><p style='font-size:12px;color:#94a3b8;margin:0;'>Contact Information</p></div></div>
+      <div class='grid grid-cols-1 sm:grid-cols-2 gap-5'>
+        <div class='fgroup'><label class='flabel'>মোবাইল নম্বর <span class='req'>*</span></label><input class='finput' id='wa_phone' placeholder='01XXXXXXXXX' type='tel' oninput='updateProgress()'/></div>
+        <div class='fgroup'><label class='flabel'>ইমেইল (ঐচ্ছিক)</label><input class='finput' id='wa_email' placeholder='example@email.com' type='email'/></div>
+        <div class='fgroup sm:col-span-2'><label class='flabel'>অতিরিক্ত মন্তব্য</label><textarea class='finput' id='wa_note' placeholder='কোনো বিশেষ তথ্য থাকলে লিখুন...' rows='3' style='resize:vertical;min-height:75px;'/></div>
+      </div>
+    </div>
+    <!-- Submit -->
+    <div style='background:#fff;border-radius:20px;padding:22px;border:2px dashed #c4b5fd;'>
+      <div style='display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;'>
+        <input type='checkbox' id='wa_confirm' style='margin-top:3px;width:18px;height:18px;accent-color:#7c3aed;cursor:pointer;flex-shrink:0;'/>
+        <label for='wa_confirm' style='font-size:13px;color:#475569;cursor:pointer;line-height:1.6;'>আমি নিশ্চিত করছি যে উপরের সমস্ত তথ্য সঠিক এবং TravelPulse Bangladesh-এর মাধ্যমে আবেদন করতে সম্মত।</label>
+      </div>
+      <button class='submit-btn' onclick='submitFormToWA()' type='button'><i class='fab fa-whatsapp' style='font-size:22px;'/> তথ্য সাবমিট করুন (WhatsApp)</button>
+      <p style='text-align:center;font-size:12px;color:#a78bfa;margin-top:10px;'>🔒 আপনার তথ্য সম্পূর্ণ নিরাপদ</p>
+    </div>
+  </div>
+</section>
+</b:if>
+
+
+<!-- ═════════════════════════════════════════════════════════════════════════
+     MODAL A — NID PDF / Server Copy / TIN উত্তোলন (English form, no phone)
+     ═════════════════════════════════════════════════════════════════════════ -->
+<div id='modalA' class='modal-overlay'>
+  <div class='modal-bg' onclick='closeModal("modalA")'/>
+  <div class='modal-box'>
+    <div class='modal-strip'/>
+    <button class='modal-close-btn' onclick='closeModal("modalA")'>✕</button>
+    <div class='modal-badge'><i class='fas fa-bolt'/> <span id='modalAName'>NID PDF</span></div>
+    <h3 style='font-size:20px;font-weight:900;color:#1e293b;margin:0 0 4px;'>Service Order Form</h3>
+    <p style='font-size:13px;color:#64748b;margin:0 0 22px;'>Fill in the form below — your details will be sent via WhatsApp.</p>
+
+    <div style='display:flex;flex-direction:column;gap:16px;'>
+      <div class='fgroup'>
+        <label class='flabel'>Full Name <span class='req'>*</span></label>
+        <input class='finput' id='mA_name' placeholder='Enter your full name' type='text'/>
+      </div>
+      <div class='fgroup'>
+        <label class='flabel'>NID Number <span class='req'>*</span></label>
+        <input class='finput' id='mA_nid' placeholder='17-digit or 10-digit NID number' type='text' maxlength='17'/>
+      </div>
+      <div class='fgroup'>
+        <label class='flabel'>Date of Birth (DD/MM/YYYY) <span class='req'>*</span></label>
+        <input class='finput' id='mA_dob' placeholder='e.g. 15/06/1990' type='text' maxlength='10'
+          oninput='autoSlash(this)'/>
+        <span style='font-size:11px;color:#a78bfa;margin-top:3px;'>Format: DD/MM/YYYY</span>
+      </div>
+    </div>
+
+    <div style='background:#faf5ff;border:1.5px solid #ede9fe;border-radius:14px;padding:14px;margin-top:18px;'>
+      <div style='font-size:12px;color:#7c3aed;font-weight:700;margin-bottom:6px;'>📋 Important Note:</div>
+      <ul style='font-size:12px;color:#6d28d9;margin:0;padding-left:16px;line-height:1.9;'>
+        <li>Provide your exact NID number and date of birth</li>
+        <li>We will verify and confirm before processing</li>
+        <li>Ask for current price before confirming order</li>
+      </ul>
+    </div>
+
+    <button class='submit-btn' onclick='submitModalA()' type='button' style='margin-top:20px;'>
+      <i class='fab fa-whatsapp' style='font-size:20px;'/> Send via WhatsApp
+    </button>
+    <p style='text-align:center;font-size:11px;color:#a78bfa;margin-top:8px;'>Your details go directly to our WhatsApp</p>
+  </div>
+</div>
+
+
+<!-- ═════════════════════════════════════════════════════════════════════════
+     MODAL B — আইডি কার্ড সংশোধন (Bengali form, no phone)
+     ═════════════════════════════════════════════════════════════════════════ -->
+<div id='modalB' class='modal-overlay'>
+  <div class='modal-bg' onclick='closeModal("modalB")'/>
+  <div class='modal-box' style='max-width:540px;'>
+    <div class='modal-strip'/>
+    <button class='modal-close-btn' onclick='closeModal("modalB")'>✕</button>
+    <div class='modal-badge'><i class='fas fa-user-edit'/> আইডি কার্ড সংশোধন</div>
+    <h3 style='font-size:20px;font-weight:900;color:#1e293b;margin:0 0 4px;'>সংশোধন আবেদন ফর্ম</h3>
+    <p style='font-size:13px;color:#64748b;margin:0 0 8px;'>নিচের তথ্য সঠিকভাবে পূরণ করুন।</p>
+
+    <!-- ── বিদ্যমান তথ্য ── -->
+    <div class='modal-section-head'>📌 তথ্য আছে (বর্তমান তথ্য)</div>
+    <div style='display:flex;flex-direction:column;gap:13px;'>
+      <div class='fgroup'>
+        <label class='flabel'>নিজ নাম <span class='req'>*</span></label>
+        <input class='finput' id='mB_cur_name' placeholder='বর্তমান NID-তে যে নাম আছে' type='text'/>
+      </div>
+      <div class='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+        <div class='fgroup'>
+          <label class='flabel'>পিতার নাম <span class='req'>*</span></label>
+          <input class='finput' id='mB_cur_father' placeholder='বর্তমান পিতার নাম' type='text'/>
+        </div>
+        <div class='fgroup'>
+          <label class='flabel'>মাতার নাম <span class='req'>*</span></label>
+          <input class='finput' id='mB_cur_mother' placeholder='বর্তমান মাতার নাম' type='text'/>
+        </div>
+      </div>
+      <div class='fgroup'>
+        <label class='flabel'>জন্ম তারিখ (DD/MM/YYYY) <span class='req'>*</span></label>
+        <input class='finput' id='mB_cur_dob' placeholder='যেমন: ১৫/০৬/১৯৯০' type='text' maxlength='10'
+          oninput='autoSlash(this)'/>
+        <span style='font-size:11px;color:#a78bfa;margin-top:3px;'>ফরম্যাট: DD/MM/YYYY</span>
+      </div>
+    </div>
+
+    <!-- ── চাহিত তথ্য ── -->
+    <div class='modal-section-head' style='background:#ecfdf5;border-color:#059669;color:#065f46;'>✅ চাহিত তথ্য (যেভাবে সংশোধন চান)</div>
+    <div style='display:flex;flex-direction:column;gap:13px;'>
+      <div class='fgroup'>
+        <label class='flabel' style='color:#059669;'>নিজ নাম <span class='req'>*</span></label>
+        <input class='finput' id='mB_new_name' placeholder='সংশোধিত নাম লিখুন' type='text'/>
+      </div>
+      <div class='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+        <div class='fgroup'>
+          <label class='flabel' style='color:#059669;'>পিতার নাম <span class='req'>*</span></label>
+          <input class='finput' id='mB_new_father' placeholder='সংশোধিত পিতার নাম' type='text'/>
+        </div>
+        <div class='fgroup'>
+          <label class='flabel' style='color:#059669;'>মাতার নাম <span class='req'>*</span></label>
+          <input class='finput' id='mB_new_mother' placeholder='সংশোধিত মাতার নাম' type='text'/>
+        </div>
+      </div>
+      <div class='fgroup'>
+        <label class='flabel' style='color:#059669;'>জন্ম তারিখ (DD/MM/YYYY) <span class='req'>*</span></label>
+        <input class='finput' id='mB_new_dob' placeholder='যেমন: ১৫/০৬/১৯৯০' type='text' maxlength='10'
+          oninput='autoSlash(this)'/>
+        <span style='font-size:11px;color:#a78bfa;margin-top:3px;'>ফরম্যাট: DD/MM/YYYY</span>
+      </div>
+    </div>
+
+    <!-- ── পোর্টাল ক্রেডেনশিয়াল ── -->
+    <div class='modal-section-head' style='background:#fff7ed;border-color:#ea580c;color:#9a3412;'>🔐 আই কার্ড পোর্টালে তথ্য দিন</div>
+    <div style='display:flex;flex-direction:column;gap:13px;'>
+      <div class='fgroup'>
+        <label class='flabel' style='color:#ea580c;'>USER ID <span class='req'>*</span></label>
+        <input class='finput' id='mB_uid' placeholder='পোর্টালের User ID' type='text'/>
+      </div>
+      <div class='fgroup'>
+        <label class='flabel' style='color:#ea580c;'>PASS <span class='req'>*</span></label>
+        <input class='finput' id='mB_pass' placeholder='পোর্টালের Password' type='password'/>
+        <span style='font-size:11px;color:#fb923c;margin-top:3px;'>⚠️ তথ্য সম্পূর্ণ গোপন ও নিরাপদ রাখা হবে</span>
+      </div>
+    </div>
+
+    <button class='submit-btn' onclick='submitModalB()' type='button' style='margin-top:22px;'>
+      <i class='fab fa-whatsapp' style='font-size:20px;'/> WhatsApp-এ পাঠান
+    </button>
+    <p style='text-align:center;font-size:11px;color:#a78bfa;margin-top:8px;'>তথ্য সরাসরি আমাদের WhatsApp-এ যাবে</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ FLOATING + TOAST ═══════════════════════════════════════ -->
+<a class='floating-wa' href='https://wa.me/8801849556170' target='_blank'><i class='fab fa-whatsapp'/></a>
+<div id='toast'>✅ WhatsApp-এ পাঠানো হয়েছে!</div>
+
+
+<!-- ═══════════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
+<footer style='background:#fff;border-top:3px solid transparent;border-image:var(--grad-main) 1;padding:40px 16px;text-align:center;margin-top:32px;'>
+  <div style='max-width:560px;margin:0 auto;'>
+    <div style='font-size:22px;font-weight:900;margin-bottom:8px;'><span style='background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;'>TravelPulse</span> <span style='color:#1e293b;'>BD</span></div>
+    <div style='display:flex;justify-content:center;gap:14px;margin:14px 0;'>
+      <a href='https://facebook.com/TravelPulseBD' target='_blank' style='color:#1877F2;font-size:20px;'><i class='fab fa-facebook-f'/></a>
+      <a href='https://www.youtube.com/@TravelPulseBangladesh' target='_blank' style='color:#FF0000;font-size:20px;'><i class='fab fa-youtube'/></a>
+      <a href='https://x.com/travelpulse_bd' target='_blank' style='color:#000;font-size:20px;'><i class='fab fa-x-twitter'/></a>
+      <a href='https://www.instagram.com/travelpulse_bd' target='_blank' style='color:#E1306C;font-size:20px;'><i class='fab fa-instagram'/></a>
+    </div>
+    <a href='tel:+8801849556170' style='color:#7c3aed;font-weight:700;font-size:15px;text-decoration:none;'>+880 1849 556170</a>
+    <p style='font-size:11px;color:#a78bfa;margin:12px 0 0;font-weight:600;text-transform:uppercase;letter-spacing:.08em;'>© ২০২৫ TravelPulse Bangladesh. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════ JAVASCRIPT ═══════════════════════════════════════ -->
+<script type='text/javascript'>
+//<![CDATA[
+
+var WA = "8801849556170";
+var _curService = "";
+
+/* ── Mobile Menu ── */
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+}
+
+/* ── Direct WA ── */
+function directWA(s){
+  var msg = "🙏 *আস্সালামু আলাইকুম*\n"
+          + "━━━━━━━━━━━━━━━━━━\n"
+          + "📌 *সার্ভিস:* " + s + "\n"
+          + "━━━━━━━━━━━━━━━━━━\n"
+          + "আমি এই সেবাটি নিতে আগ্রহী। বিস্তারিত জানান।\n\n"
+          + "🔗 _TravelPulse Bangladesh_";
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),'_blank');
+}
+
+/* ── Open / Close Modals ── */
+function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+
+function openQuickModal(service){
+  _curService = service;
+  document.getElementById('modalAName').textContent = service;
+  ['mA_name','mA_nid','mA_dob'].forEach(function(id){
+    var el=document.getElementById(id); if(el){el.value='';el.classList.remove('error');}
+  });
+  openModal('modalA');
+}
+
+function openNidCorrModal(){
+  ['mB_cur_name','mB_cur_father','mB_cur_mother','mB_cur_dob',
+   'mB_new_name','mB_new_father','mB_new_mother','mB_new_dob',
+   'mB_uid','mB_pass'].forEach(function(id){
+    var el=document.getElementById(id); if(el){el.value='';el.classList.remove('error');}
+  });
+  openModal('modalB');
+}
+
+/* ESC key */
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){closeModal('modalA');closeModal('modalB');} });
+
+/* ── DD/MM/YYYY auto-slash ── */
+function autoSlash(el){
+  var v = el.value.replace(/[^0-9]/g,'');
+  if(v.length>2  && v.length<=4) v = v.slice(0,2)+'/'+v.slice(2);
+  if(v.length>4)               v = v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4,8);
+  el.value = v;
+}
+
+/* ── Helper ── */
+function gv(id){ var el=document.getElementById(id); return el?(el.value.trim()||'—'):'—'; }
+
+/* ── Toast ── */
+function showToast(msg){
+  var t=document.getElementById('toast');
+  if(!t)return;
+  t.textContent = msg||'✅ পাঠানো হয়েছে!';
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3500);
+}
+
+/* ── Modal A submit (NID PDF / Server Copy / TIN) ── */
+function submitModalA(){
+  var fields = [
+    {id:'mA_name', label:'Full Name'},
+    {id:'mA_nid',  label:'NID Number'},
+    {id:'mA_dob',  label:'Date of Birth'}
+  ];
+  var err = [];
+  fields.forEach(function(f){
+    var el=document.getElementById(f.id);
+    if(!el||!el.value.trim()){err.push(f.label);if(el)el.classList.add('error');}
+    else el.classList.remove('error');
+  });
+  if(err.length){ alert('⚠️ Required fields missing:\n\n• '+err.join('\n• ')); return; }
+
+  var msg = "🟣 *New Service Order*\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "📌 *Service:* " + _curService + "\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n\n"
+          + "👤 *Full Name:* "    + gv('mA_name') + "\n"
+          + "🪪 *NID Number:* "   + gv('mA_nid')  + "\n"
+          + "🎂 *Date of Birth:* "+ gv('mA_dob')  + "\n\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "🔗 _TravelPulse Bangladesh_\n"
+          + "📅 " + new Date().toLocaleDateString('en-GB');
+
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),'_blank');
+  closeModal('modalA');
+  showToast("✅ "+_curService+" অর্ডার পাঠানো হয়েছে!");
+}
+
+/* ── Modal B submit (আইডি কার্ড সংশোধন) ── */
+function submitModalB(){
+  var fields = [
+    {id:'mB_cur_name',   label:'বর্তমান নিজ নাম'},
+    {id:'mB_cur_father', label:'বর্তমান পিতার নাম'},
+    {id:'mB_cur_mother', label:'বর্তমান মাতার নাম'},
+    {id:'mB_cur_dob',    label:'বর্তমান জন্ম তারিখ'},
+    {id:'mB_new_name',   label:'চাহিত নিজ নাম'},
+    {id:'mB_new_father', label:'চাহিত পিতার নাম'},
+    {id:'mB_new_mother', label:'চাহিত মাতার নাম'},
+    {id:'mB_new_dob',    label:'চাহিত জন্ম তারিখ'},
+    {id:'mB_uid',        label:'User ID'},
+    {id:'mB_pass',       label:'Password'}
+  ];
+  var err = [];
+  fields.forEach(function(f){
+    var el=document.getElementById(f.id);
+    if(!el||!el.value.trim()){err.push(f.label);if(el)el.classList.add('error');}
+    else el.classList.remove('error');
+  });
+  if(err.length){ alert('⚠️ নিচের তথ্য পূরণ করা বাধ্যতামূলক:\n\n• '+err.join('\n• ')); return; }
+
+  var msg = "🔵 *আইডি কার্ড সংশোধন আবেদন*\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n\n"
+
+          + "📌 *তথ্য আছে (বর্তমান):*\n"
+          + "• নিজ নাম: "     + gv('mB_cur_name')   + "\n"
+          + "• পিতার নাম: "   + gv('mB_cur_father') + "\n"
+          + "• মাতার নাম: "   + gv('mB_cur_mother') + "\n"
+          + "• জন্ম তারিখ: "  + gv('mB_cur_dob')    + "\n\n"
+
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "✅ *চাহিত তথ্য (সংশোধন):*\n"
+          + "• নিজ নাম: "     + gv('mB_new_name')   + "\n"
+          + "• পিতার নাম: "   + gv('mB_new_father') + "\n"
+          + "• মাতার নাম: "   + gv('mB_new_mother') + "\n"
+          + "• জন্ম তারিখ: "  + gv('mB_new_dob')    + "\n\n"
+
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "🔐 *পোর্টাল তথ্য:*\n"
+          + "• User ID: "     + gv('mB_uid')  + "\n"
+          + "• Password: "    + gv('mB_pass') + "\n\n"
+
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "🔗 _TravelPulse Bangladesh_\n"
+          + "📅 " + new Date().toLocaleDateString('bn-BD');
+
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),'_blank');
+  closeModal('modalB');
+  showToast("✅ সংশোধন আবেদন WhatsApp-এ পাঠানো হয়েছে!");
+}
+
+/* ── Progress Bar ── */
+function updateProgress(){
+  var req=['wa_bn_name','wa_en_name','wa_dob','wa_f_bn','wa_m_bn','wa_dist_bn','wa_vil_bn','wa_phone'];
+  var filled=0;
+  req.forEach(function(id){ var el=document.getElementById(id); if(el&&el.value.trim())filled++; });
+  var bar=document.getElementById('form-progress');
+  if(bar) bar.style.width=Math.round((filled/req.length)*100)+'%';
+}
+
+/* ── Birth Reg Form Submit ── */
+function submitFormToWA(){
+  var req=[
+    {id:'wa_bn_name',label:'বাংলা নাম'},{id:'wa_dob',label:'জন্ম তারিখ'},
+    {id:'wa_f_bn',label:'পিতার নাম'},{id:'wa_m_bn',label:'মাতার নাম'},
+    {id:'wa_dist_bn',label:'জেলার নাম'},{id:'wa_vil_bn',label:'গ্রাম/এলাকা'},
+    {id:'wa_phone',label:'মোবাইল নম্বর'}
+  ];
+  var err=[];
+  req.forEach(function(f){
+    var el=document.getElementById(f.id);
+    if(!el||!el.value.trim()){err.push(f.label);if(el)el.classList.add('error');}
+    else if(el)el.classList.remove('error');
+  });
+  if(err.length){
+    alert('⚠️ নিচের তথ্য দেওয়া বাধ্যতামূলক:\n\n• '+err.join('\n• '));
+    var fe=document.querySelector('.finput.error');
+    if(fe)fe.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  var cb=document.getElementById('wa_confirm');
+  if(cb&&!cb.checked){alert('⚠️ অনুগ্রহ করে চেকবক্সটি টিক দিন।');return;}
+
+  function fD(v){if(!v||v==='—')return '—'; var p=v.split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:v;}
+
+  var msg = "🟢 *নতুন জন্ম নিবন্ধন আবেদন*\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n\n"
+          + "👤 *আবেদনকারীর তথ্য:*\n"
+          + "• বাংলা নাম: "+gv('wa_bn_name')+"\n"
+          + "• English Name: "+gv('wa_en_name')+"\n"
+          + "• জন্ম তারিখ: "+fD(gv('wa_dob'))+"\n"
+          + "• লিঙ্গ: "+gv('wa_gender')+"\n"
+          + "• ভাই-বোনের ক্রম: "+gv('wa_sibling')+"\n"
+          + "• জন্মস্থান জেলা: "+gv('wa_b_dist')+"\n\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "👨 *পিতার তথ্য:*\n"
+          + "• নাম (বাংলা): "+gv('wa_f_bn')+"\n"
+          + "• Name (English): "+gv('wa_f_en')+"\n"
+          + "• NID / নিবন্ধন নং: "+gv('wa_f_reg')+"\n"
+          + "• জন্ম তারিখ: "+fD(gv('wa_f_dob'))+"\n"
+          + "• জাতীয়তা: "+gv('wa_f_nat')+"\n"
+          + "• পেশা: "+gv('wa_f_job')+"\n\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "👩 *মাতার তথ্য:*\n"
+          + "• নাম (বাংলা): "+gv('wa_m_bn')+"\n"
+          + "• Name (English): "+gv('wa_m_en')+"\n"
+          + "• NID / নিবন্ধন নং: "+gv('wa_m_reg')+"\n"
+          + "• জন্ম তারিখ: "+fD(gv('wa_m_dob'))+"\n"
+          + "• জাতীয়তা: "+gv('wa_m_nat')+"\n"
+          + "• পেশা: "+gv('wa_m_job')+"\n\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "🏠 *স্থায়ী ঠিকানা:*\n"
+          + "• বিভাগ: "+gv('wa_div')+"\n"
+          + "• জেলা: "+gv('wa_dist_bn')+"\n"
+          + "• উপজেলা: "+gv('wa_upz_bn')+"\n"
+          + "• ইউনিয়ন/পৌরসভা: "+gv('wa_uni_bn')+"\n"
+          + "• ওয়ার্ড নং: "+gv('wa_ward')+"\n"
+          + "• ডাকঘর: "+gv('wa_po_bn')+"\n"
+          + "• পোস্ট কোড: "+gv('wa_p_code')+"\n"
+          + "• গ্রাম/মহল্লা: "+gv('wa_vil_bn')+"\n\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "📞 *যোগাযোগ:*\n"
+          + "• মোবাইল: "+gv('wa_phone')+"\n"
+          + "• ইমেইল: "+gv('wa_email')+"\n"
+          + "• মন্তব্য: "+gv('wa_note')+"\n\n"
+          + "━━━━━━━━━━━━━━━━━━━━\n"
+          + "🔗 _TravelPulse Bangladesh_\n"
+          + "📅 "+new Date().toLocaleDateString('bn-BD');
+
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),'_blank');
+  showToast('✅ জন্ম নিবন্ধন আবেদন পাঠানো হয়েছে!');
+}
+
+//]]>
+</script>
+
+</body>
+</html>
